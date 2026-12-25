@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import './AuthPage.css';
@@ -17,6 +16,9 @@ function AuthPage({ onClose }) {
   const [error, setError] = useState('');
   const [signupComplete, setSignupComplete] = useState(false);
 
+  // GitHub Pages project URL
+  const SITE_URL = `${window.location.origin}/Unwritten/`;
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -32,9 +34,12 @@ function AuthPage({ onClose }) {
         }
 
         const { error: resetError } =
-          await supabase.auth.resetPasswordForEmail(email.trim(), {
-            redirectTo: `${window.location.origin}/?reset-password=true`,
-          });
+          await supabase.auth.resetPasswordForEmail(
+            email.trim(),
+            {
+              redirectTo: `${SITE_URL}?reset-password=true`,
+            }
+          );
 
         if (resetError) throw resetError;
 
@@ -59,11 +64,16 @@ function AuthPage({ onClose }) {
           );
         }
 
+        if (password.length < 6) {
+          throw new Error('Password must be at least 6 characters long.');
+        }
+
         const { data, error: signupError } =
           await supabase.auth.signUp({
             email: email.trim(),
             password,
             options: {
+              emailRedirectTo: SITE_URL,
               data: {
                 username: cleanUsername,
                 display_name: displayName.trim(),
@@ -132,6 +142,7 @@ function AuthPage({ onClose }) {
         {signupComplete ? (
           <div className="auth-success">
             <div className="auth-success-symbol">✧</div>
+
             <h1>Your space is ready.</h1>
 
             <p className="auth-description">
@@ -168,21 +179,31 @@ function AuthPage({ onClose }) {
             <form onSubmit={handleSubmit}>
               {isSignup && !isForgotPassword && (
                 <>
-                  <label htmlFor="auth-display-name">Display name</label>
+                  <label htmlFor="auth-display-name">
+                    Display name
+                  </label>
+
                   <input
                     id="auth-display-name"
                     value={displayName}
-                    onChange={(event) => setDisplayName(event.target.value)}
+                    onChange={(event) =>
+                      setDisplayName(event.target.value)
+                    }
                     placeholder="How should we call you?"
                     maxLength={50}
                     required
                   />
 
-                  <label htmlFor="auth-username">Username</label>
+                  <label htmlFor="auth-username">
+                    Username
+                  </label>
+
                   <input
                     id="auth-username"
                     value={username}
-                    onChange={(event) => setUsername(event.target.value)}
+                    onChange={(event) =>
+                      setUsername(event.target.value)
+                    }
                     placeholder="Choose a username"
                     maxLength={20}
                     required
@@ -194,7 +215,10 @@ function AuthPage({ onClose }) {
                 </>
               )}
 
-              <label htmlFor="auth-email">Email address</label>
+              <label htmlFor="auth-email">
+                Email address
+              </label>
+
               <input
                 id="auth-email"
                 type="email"
@@ -206,12 +230,17 @@ function AuthPage({ onClose }) {
 
               {!isForgotPassword && (
                 <>
-                  <label htmlFor="auth-password">Password</label>
+                  <label htmlFor="auth-password">
+                    Password
+                  </label>
+
                   <input
                     id="auth-password"
                     type="password"
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
+                    onChange={(event) =>
+                      setPassword(event.target.value)
+                    }
                     placeholder="At least 6 characters"
                     minLength={6}
                     required
@@ -219,8 +248,13 @@ function AuthPage({ onClose }) {
                 </>
               )}
 
-              {error && <p className="auth-error">{error}</p>}
-              {message && <p className="auth-message">{message}</p>}
+              {error && (
+                <p className="auth-error">{error}</p>
+              )}
+
+              {message && (
+                <p className="auth-message">{message}</p>
+              )}
 
               <button
                 className="auth-submit"
@@ -240,7 +274,10 @@ function AuthPage({ onClose }) {
             {isForgotPassword ? (
               <p className="auth-switch">
                 Remembered your password?
-                <button type="button" onClick={() => switchMode('login')}>
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
+                >
                   {' '}Back to login
                 </button>
               </p>
@@ -264,7 +301,9 @@ function AuthPage({ onClose }) {
 
                   <button
                     type="button"
-                    onClick={() => switchMode(isSignup ? 'login' : 'signup')}
+                    onClick={() =>
+                      switchMode(isSignup ? 'login' : 'signup')
+                    }
                   >
                     {isSignup ? ' Log in' : ' Sign up'}
                   </button>
