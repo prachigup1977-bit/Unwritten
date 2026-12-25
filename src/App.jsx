@@ -18,11 +18,18 @@ function App() {
   const [initialRecipient, setInitialRecipient] = useState(null);
 
   // Password recovery states
-  const [isPasswordRecovery, setIsPasswordRecovery] = useState(
-    () =>
-      new URLSearchParams(window.location.search)
-        .get('reset-password') === 'true'
-  );
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(
+      window.location.hash.replace(/^#/, '')
+    );
+
+    return (
+      params.get('reset-password') === 'true' ||
+      params.get('type') === 'recovery' ||
+      hashParams.get('type') === 'recovery'
+    );
+  });
 
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -45,33 +52,9 @@ function App() {
     setProfile(data);
   };
 
+  // Authentication initialization and listener
   useEffect(() => {
     let mounted = true;
-
-    const initializeAuth = async () => {
-      const { data, error } = await supabase.auth.getSession();
-
-      if (error) console.error(error.message);
-      if (!mounted) return;
-
-      const currentUser = data?.session?.user ?? null;
-      setUser(currentUser);
-
-      if (currentUser) {
-        const { data: profileData, error: profileError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', currentUser.id)
-          .maybeSingle();
-
-        if (profileError) console.error(profileError.message);
-        if (mounted) setProfile(profileData);
-      }
-
-      if (mounted) setAuthLoading(false);
-    };
-
-    initializeAuth();
 
     const {
       data: { subscription },
@@ -79,6 +62,7 @@ function App() {
       if (!mounted) return;
 
       const currentUser = session?.user ?? null;
+
       setUser(currentUser);
 
       if (event === 'PASSWORD_RECOVERY') {
@@ -96,7 +80,9 @@ function App() {
         event === 'PASSWORD_RECOVERY'
       ) {
         Promise.resolve().then(() => {
-          if (mounted) loadProfile(currentUser.id);
+          if (mounted) {
+            loadProfile(currentUser.id);
+          }
         });
       }
 
@@ -110,6 +96,42 @@ function App() {
 
       setAuthLoading(false);
     });
+
+    const initializeAuth = async () => {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error) {
+        console.error('Authentication initialization error:', error.message);
+      }
+
+      if (!mounted) return;
+
+      const currentUser = data?.session?.user ?? null;
+
+      setUser(currentUser);
+
+      if (currentUser) {
+        const { data: profileData, error: profileError } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+
+        if (profileError) {
+          console.error('Profile loading error:', profileError.message);
+        }
+
+        if (mounted) {
+          setProfile(profileData);
+        }
+      }
+
+      if (mounted) {
+        setAuthLoading(false);
+      }
+    };
+
+    initializeAuth();
 
     return () => {
       mounted = false;
@@ -125,7 +147,9 @@ function App() {
     setResetMessage('');
 
     if (newPassword.length < 6) {
-      setResetError('Your password must contain at least 6 characters.');
+      setResetError(
+        'Your password must contain at least 6 characters.'
+      );
       return;
     }
 
@@ -137,16 +161,30 @@ function App() {
     setResetLoading(true);
 
     try {
-      const { error } = await supabase.auth.updateUser({
+      const { data, error } = await supabase.auth.updateUser({
         password: newPassword,
       });
 
       if (error) throw error;
 
-      window.history.replaceState({}, document.title, '/');
+      if (!data?.user) {
+        throw new Error(
+          'Unable to verify your account. Please open the reset link again.'
+        );
+      }
+
+      // Preserve the GitHub Pages project path
+      window.history.replaceState(
+        {},
+        document.title,
+        import.meta.env.BASE_URL
+      );
+
       setNewPassword('');
       setConfirmPassword('');
-      setResetMessage('Your password has been updated successfully.');
+      setResetMessage(
+        'Your password has been updated successfully.'
+      );
 
       setTimeout(() => {
         setIsPasswordRecovery(false);
@@ -154,7 +192,9 @@ function App() {
         setActiveMode(null);
       }, 1800);
     } catch (error) {
-      setResetError(error.message || 'Could not update your password.');
+      setResetError(
+        error.message || 'Could not update your password.'
+      );
     } finally {
       setResetLoading(false);
     }
@@ -166,6 +206,7 @@ function App() {
     setInitialRecipient(null);
     setActiveMode(mode);
     setMenuOpen(false);
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -249,23 +290,31 @@ function App() {
 
           <form onSubmit={handlePasswordReset}>
             <label htmlFor="new-password">New password</label>
+
             <input
               id="new-password"
               type="password"
               placeholder="At least 6 characters"
               value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
+              onChange={(event) =>
+                setNewPassword(event.target.value)
+              }
               minLength={6}
               required
             />
 
-            <label htmlFor="confirm-password">Confirm password</label>
+            <label htmlFor="confirm-password">
+              Confirm password
+            </label>
+
             <input
               id="confirm-password"
               type="password"
               placeholder="Enter your password again"
               value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
+              onChange={(event) =>
+                setConfirmPassword(event.target.value)
+              }
               minLength={6}
               required
             />
@@ -283,7 +332,9 @@ function App() {
               type="submit"
               disabled={resetLoading || Boolean(resetMessage)}
             >
-              {resetLoading ? 'Updating...' : 'Update password'}
+              {resetLoading
+                ? 'Updating...'
+                : 'Update password'}
             </button>
           </form>
         </section>
@@ -319,7 +370,9 @@ function App() {
   return (
     <div className="homepage">
       <nav className="navbar" id="home">
-        <a href="#home" className="brand">Unwritten.</a>
+        <a href="#home" className="brand">
+          Unwritten.
+        </a>
 
         <button
           className="menu-toggle"
@@ -331,9 +384,17 @@ function App() {
         </button>
 
         <div className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
-          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-          <a href="#discover" onClick={() => setMenuOpen(false)}>Your Space</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>Our Story</a>
+          <a href="#home" onClick={() => setMenuOpen(false)}>
+            Home
+          </a>
+
+          <a href="#discover" onClick={() => setMenuOpen(false)}>
+            Your Space
+          </a>
+
+          <a href="#about" onClick={() => setMenuOpen(false)}>
+            Our Story
+          </a>
         </div>
 
         <div className="nav-account">
@@ -349,7 +410,8 @@ function App() {
                 ) : (
                   <span>
                     {(profile?.display_name || user.email || 'W')
-                      .charAt(0).toUpperCase()}
+                      .charAt(0)
+                      .toUpperCase()}
                   </span>
                 )}
               </button>
@@ -358,7 +420,10 @@ function App() {
                 {profile?.display_name || user.email}
               </span>
 
-              <button className="nav-cta" onClick={handleLogout}>
+              <button
+                className="nav-cta"
+                onClick={handleLogout}
+              >
                 Log out
               </button>
             </>
@@ -422,8 +487,12 @@ function App() {
               <span className="card-number">01</span>
               <span className="card-symbol">✧</span>
               <h3>Just for Me</h3>
-              <p>A quiet space for thoughts you aren't ready to share.</p>
-              <span className="card-action">Enter your journal →</span>
+              <p>
+                A quiet space for thoughts you aren't ready to share.
+              </p>
+              <span className="card-action">
+                Enter your journal →
+              </span>
             </button>
 
             <button
@@ -433,8 +502,12 @@ function App() {
               <span className="card-number">02</span>
               <span className="card-symbol">♡</span>
               <h3>For Someone</h3>
-              <p>Letters, unsent words and feelings meant for someone special.</p>
-              <span className="card-action">Write a letter →</span>
+              <p>
+                Letters, unsent words and feelings meant for someone special.
+              </p>
+              <span className="card-action">
+                Write a letter →
+              </span>
             </button>
 
             <button
@@ -444,14 +517,21 @@ function App() {
               <span className="card-number">03</span>
               <span className="card-symbol">✎</span>
               <h3>For the World</h3>
-              <p>Share your writing and discover people through their words.</p>
-              <span className="card-action">Explore the world →</span>
+              <p>
+                Share your writing and discover people through their words.
+              </p>
+              <span className="card-action">
+                Explore the world →
+              </span>
             </button>
           </div>
         </section>
 
         <section className="expression-section">
-          <p className="section-label">THERE IS NO RIGHT WAY TO FEEL</p>
+          <p className="section-label">
+            THERE IS NO RIGHT WAY TO FEEL
+          </p>
+
           <h2>
             Some days we write to understand.
             <br />
@@ -462,31 +542,41 @@ function App() {
             <div className="expression-card">
               <span>01 / REFLECT</span>
               <h3>For the thoughts that stay.</h3>
-              <p>Sometimes writing is simply a way of understanding ourselves a little better.</p>
+              <p>
+                Sometimes writing is simply a way of understanding ourselves a little better.
+              </p>
             </div>
 
             <div className="expression-card">
               <span>02 / EXPRESS</span>
               <h3>For the words left unsaid.</h3>
-              <p>Write the letters you never sent and the feelings you never expressed.</p>
+              <p>
+                Write the letters you never sent and the feelings you never expressed.
+              </p>
             </div>
 
             <div className="expression-card">
               <span>03 / CONNECT</span>
               <h3>For stories that bring us closer.</h3>
-              <p>Discover writing that makes you feel understood.</p>
+              <p>
+                Discover writing that makes you feel understood.
+              </p>
             </div>
 
             <div className="expression-card">
               <span>04 / DISCOVER</span>
               <h3>For people you haven't met.</h3>
-              <p>Somewhere, someone might see the world just like you do.</p>
+              <p>
+                Somewhere, someone might see the world just like you do.
+              </p>
             </div>
           </div>
         </section>
 
         <section className="about-section" id="about">
-          <p className="section-label">THE THOUGHT BEHIND UNWRITTEN</p>
+          <p className="section-label">
+            THE THOUGHT BEHIND UNWRITTEN
+          </p>
 
           <h2>
             Maybe the right words

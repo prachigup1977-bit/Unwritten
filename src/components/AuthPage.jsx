@@ -16,8 +16,10 @@ function AuthPage({ onClose }) {
   const [error, setError] = useState('');
   const [signupComplete, setSignupComplete] = useState(false);
 
-  // GitHub Pages project URL
-  const SITE_URL = `${window.location.origin}/Unwritten/`;
+  const SITE_URL = new URL(
+    import.meta.env.BASE_URL,
+    window.location.origin
+  ).toString();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
