@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import './AuthPage.css';
@@ -16,10 +17,9 @@ function AuthPage({ onClose }) {
   const [error, setError] = useState('');
   const [signupComplete, setSignupComplete] = useState(false);
 
-  const SITE_URL = new URL(
-    import.meta.env.BASE_URL,
-    window.location.origin
-  ).toString();
+  // Always redirect authentication emails to the live website
+  const SITE_URL =
+    'https://prachigup1977-bit.github.io/Unwritten/';
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -32,7 +32,9 @@ function AuthPage({ onClose }) {
       // FORGOT PASSWORD
       if (isForgotPassword) {
         if (!email.trim()) {
-          throw new Error('Please enter your registered email address.');
+          throw new Error(
+            'Please enter your registered email address.'
+          );
         }
 
         const { error: resetError } =
@@ -55,7 +57,9 @@ function AuthPage({ onClose }) {
       // SIGN UP
       if (isSignup) {
         if (!displayName.trim() || !username.trim()) {
-          throw new Error('Please enter your name and username.');
+          throw new Error(
+            'Please enter your name and username.'
+          );
         }
 
         const cleanUsername = username.trim().toLowerCase();
@@ -67,7 +71,9 @@ function AuthPage({ onClose }) {
         }
 
         if (password.length < 6) {
-          throw new Error('Password must be at least 6 characters long.');
+          throw new Error(
+            'Password must be at least 6 characters long.'
+          );
         }
 
         const { data, error: signupError } =
@@ -111,7 +117,9 @@ function AuthPage({ onClose }) {
         onClose?.();
       }
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.');
+      setError(
+        err.message || 'Something went wrong. Please try again.'
+      );
     } finally {
       setLoading(false);
     }
