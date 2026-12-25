@@ -1,0 +1,619 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #F5F2EC;
+  color: #292725;
+  font-family: 'Lato', sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.homepage {
+  min-height: 100vh;
+  background: #F5F2EC;
+  color: #292725;
+}
+
+.homepage .navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #E5DED3;
+  background: rgba(245, 242, 236, 0.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  color: #292725;
+  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.nav-links a,
+.footer-links a {
+  text-decoration: none;
+  color: #625B54;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.footer-links a:hover {
+  color: #A18E78;
+}
+
+.homepage .nav-cta,
+.homepage .hero-button,
+.homepage .about-button,
+.homepage .footer-cta {
+  border: 1px solid #62564B;
+  background: #62564B;
+  color: #FAF9F6;
+  padding: 13px 23px;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: 0.25s ease;
+}
+
+.homepage .nav-cta:hover,
+.homepage .hero-button:hover,
+.homepage .about-button:hover,
+.homepage .footer-cta:hover {
+  background: #463C34;
+  border-color: #463C34;
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 23px;
+  color: #62564B;
+}
+
+.hero-section {
+  min-height: 650px;
+  padding: 135px 20px 120px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-label,
+.hero-label {
+  color: #968779;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5.4vw, 67px);
+  line-height: 1.25;
+  font-weight: 400;
+  color: #292725;
+}
+
+.hero-section h1 span {
+  font-style: italic;
+  color: #8D7965;
+}
+
+.hero-description {
+  max-width: 470px;
+  margin-top: 27px;
+  color: #81786F;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.homepage .hero-button {
+  margin-top: 32px;
+  padding: 15px 30px;
+}
+
+.hero-note {
+  margin-top: 22px;
+  color: #A29485;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+.sharing-section {
+  padding: 100px 8%;
+  text-align: center;
+  background: #FAF9F6;
+}
+
+.sharing-section h2,
+.expression-section h2,
+.about-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.35;
+}
+
+.sharing-description {
+  max-width: 510px;
+  margin: 20px auto 55px;
+  color: #81786F;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.sharing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1120px;
+  margin: auto;
+}
+
+.sharing-card {
+  min-height: 300px;
+  position: relative;
+  text-align: left;
+  padding: 35px 30px;
+  border: 1px solid #E5DED3;
+  border-radius: 5px;
+  background: #F5F2EC;
+  color: #292725;
+  transition: 0.3s ease;
+}
+
+.sharing-card:hover {
+  border-color: #B69D84;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(70, 60, 52, 0.06);
+}
+
+.card-number {
+  color: #A29485;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.card-symbol {
+  display: block;
+  margin: 35px 0 20px;
+  font-size: 25px;
+  color: #A18E78;
+}
+
+.sharing-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.sharing-card p {
+  color: #81786F;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.card-action {
+  display: block;
+  margin-top: 25px;
+  color: #62564B;
+  font-size: 12px;
+}
+
+.expression-section {
+  padding: 110px 8%;
+  text-align: center;
+}
+
+.expression-section h2 {
+  max-width: 800px;
+  margin: 0 auto 65px;
+}
+
+.expression-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+  text-align: left;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.expression-card {
+  padding-top: 25px;
+  border-top: 1px solid #D8CFC3;
+}
+
+.expression-card span {
+  color: #A29485;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.expression-card h3 {
+  margin: 22px 0 13px;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.expression-card p {
+  color: #81786F;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.about-section {
+  padding: 110px 20px;
+  text-align: center;
+  background: #EDE7DE;
+}
+
+.about-section h2 {
+  margin-bottom: 22px;
+}
+
+.about-section > p:not(.section-label) {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #81786F;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.homepage .about-button {
+  margin-top: 30px;
+}
+
+.footer {
+  padding: 75px 8% 25px;
+  background: #292725;
+  color: #F5F2EC;
+}
+
+.footer-content {
+  max-width: 570px;
+  margin-bottom: 65px;
+}
+
+.footer-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+}
+
+.footer-content p {
+  margin-top: 15px;
+  color: #C0B5A9;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.homepage .footer-cta {
+  margin-top: 25px;
+  background: transparent;
+  border-color: #A29485;
+  color: #F5F2EC;
+}
+
+.footer-bottom {
+  padding-top: 25px;
+  border-top: 1px solid #514B44;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.footer-bottom p {
+  color: #AFA69C;
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.footer-links a {
+  color: #C0B5A9;
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .sharing-cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .sharing-card {
+    min-height: 250px;
+  }
+
+  .expression-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage .navbar {
+    min-height: 70px;
+    padding: 0 20px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+    margin-right: 15px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+    gap: 23px;
+    background: #FAF9F6;
+    border-bottom: 1px solid #E5DED3;
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .homepage .nav-cta {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .hero-section {
+    min-height: 560px;
+    padding: 90px 22px;
+  }
+
+  .hero-section h1 {
+    font-size: 39px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .sharing-section,
+  .expression-section {
+    padding: 75px 22px;
+  }
+
+  .sharing-section h2,
+  .expression-section h2,
+  .about-section h2 {
+    font-size: 34px;
+  }
+
+  .expression-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-section {
+    padding: 80px 22px;
+  }
+
+  .footer {
+    padding: 60px 23px 25px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.nav-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-user-name {
+  color: #62564b;
+  font-size: 13px;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #62564b;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+.nav-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-user-name {
+  color: #62564b;
+  font-size: 13px;
+}
+
+.nav-avatar-button {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 1px solid #d8c3ad;
+  background: #e9dfd3;
+  color: #62564b;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+}
+
+.nav-avatar-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav-avatar-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #62564b;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .nav-account {
+    gap: 7px;
+  }
+
+  .nav-user-name {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-avatar-button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.password-reset-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #F5F2EC;
+}
+
+.password-reset-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 48px 40px;
+  background: #fffdf9;
+  border: 1px solid #E5DED3;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(41, 39, 37, 0.06);
+}
+
+.password-reset-card h1 {
+  margin: 12px 0;
+  color: #292725;
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.password-reset-card .auth-description {
+  margin-bottom: 28px;
+  line-height: 1.7;
+  color: #777067;
+}
+
+.password-reset-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-reset-card label {
+  color: #62564B;
+  font-size: 14px;
+}
+
+.password-reset-card input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  border: 1px solid #E5DED3;
+  border-radius: 6px;
+  background: #fff;
+  color: #292725;
+  font: inherit;
+  outline: none;
+}
+
+.password-reset-card input:focus {
+  border-color: #8b7764;
+}
+
+.password-reset-card .auth-submit {
+  margin-top: 12px;
+}
+
+.password-reset-card .auth-success-symbol {
+  margin-top: 24px;
+  color: #8b7764;
+  font-size: 32px;
+}
+
+@media (max-width: 480px) {
+  .password-reset-card {
+    padding: 35px 24px;
+  }
+
+  .password-reset-card h1 {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,19 @@
+
+:root {
+  font-family: 'Lato', sans-serif;
+  color: #292725;
+  background-color: #F5F2EC;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html, body, #root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  color: #292725;
+  background-color: #F5F2EC;
+}
